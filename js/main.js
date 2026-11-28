@@ -7,13 +7,14 @@
 
   root.classList.add('js');
 
-  /* 1920 design stage → viewport width */
+  /* keep the 1920 composition: 1:1 at 1920, centred on wide monitors, scaled down below 1920 */
   function fit() {
-    var s = root.clientWidth / BASE_W;
+    // window width (incl. scrollbar) so a 1920 monitor renders 1:1, crisp — same as the Lotte page
+    var s = Math.min(1, window.innerWidth / BASE_W);
     root.style.setProperty('--s', s.toFixed(5));
   }
   fit();
-  window.addEventListener('resize', fit);
+  window.addEventListener('resize', fit, { passive: true });
 
   /* reveal elements as they enter the viewport */
   var items = document.querySelectorAll('.reveal');

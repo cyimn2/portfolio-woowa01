@@ -24,7 +24,10 @@ img { display: block; max-width: none; }
 figure { margin: 0; }
 .ln { display: block; }
 
-/* ---------- stage ---------- */
+/* ---------- stage (same as Lotte Hotel portfolio) ----------
+   fixed 1920 design surface: 1:1 on a 1920 monitor, centred and never
+   upscaled on wider screens, scaled down below 1920.
+   The viewport clips horizontally; hero + mint band bleed to the edges. */
 .viewport {
   position: relative;
   width: 100%;
@@ -32,14 +35,19 @@ figure { margin: 0; }
   overflow: hidden;
 }
 .page {
-  position: absolute; left: 0; top: 0;
+  position: absolute; top: 0; left: 50%;
   width: 1920px; height: 5380px;
+  margin-left: -960px;
   background: var(--bg);
-  overflow: hidden;
   transform: scale(var(--s));
-  transform-origin: 0 0;
+  transform-origin: 50% 0;
 }
 .page > * { position: absolute; }
+
+/* bleed: continue the hero photo's edge columns and the band past 1920 */
+.bleed { top: 0; width: 3000px; height: 1035px; background-repeat: repeat-x; background-size: 1px 1035px; }
+.bleed-l { left: -3000px; background-image: url("../assets/hero-edge-l.png"); }
+.bleed-r { left: 1920px;  background-image: url("../assets/hero-edge-r.png"); }
 
 /* ---------- hero ---------- */
 .hero { left: 0; top: 0; width: 1920px; height: 1035px; }
@@ -76,7 +84,7 @@ figure { margin: 0; }
 .txt-mo .tb-desc .ln { white-space: nowrap; }
 
 /* ---------- mint band ---------- */
-.band { left: 0; top: 1035px; width: 1920px; height: 1042px; background: var(--mint); }
+.band { left: -3000px; top: 1035px; width: 7920px; height: 1042px; background: var(--mint); }
 
 /* ---------- mockup shots ----------
    Each PNG is the Figma export of the frame incl. its drop shadow (2x).
@@ -84,7 +92,7 @@ figure { margin: 0; }
 .shot img { width: 100%; height: auto; }
 .shot-web-list    { left: 28.25px;  top: 1131.75px; width: 1341px; }
 .shot-mo-set-01   { left: 1012px;   top: 1153px;    width: 897px; }
-.shot-web-careers { left: 909.25px; top: 2434.75px; width: 1011px; }
+.shot-web-careers { left: 909.25px; top: 2434.75px; width: 1090.5px; }
 .shot-mo-set-02   { left: 848px;    top: 3853px;    width: 938.5px; }
 .shot-mo-list     { left: 149px;    top: 2674px;    width: 306.5px; }
 .shot-mo-intro    { left: 494px;    top: 2679px;    width: 306.5px; }
