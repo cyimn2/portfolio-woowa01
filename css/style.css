@@ -1,0 +1,103 @@
+/* =========================================================
+   우아한형제들 채용시스템 구축 — Portfolio detail
+   Design base: 1920 × 5380 (Figma: port_최영일 / node 2148:12839)
+   The 1920 stage is scaled to the viewport width by js/main.js (--s),
+   same approach as the Lotte Hotel publishing.
+   ========================================================= */
+
+:root {
+  --s: 1;
+  --sw: 1920;
+  --sh: 5380;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --kr: "Pretendard", "Pretendard Variable", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mint: #1fafaa;
+  --bg: #f5f5f5;
+  --ink: #000;
+  --ink-2: #111;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { font-family: var(--kr); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: none; }
+figure { margin: 0; }
+.ln { display: block; }
+
+/* ---------- stage ---------- */
+.viewport {
+  position: relative;
+  width: 100%;
+  height: calc(var(--sh) * var(--s) * 1px);
+  overflow: hidden;
+}
+.page {
+  position: absolute; left: 0; top: 0;
+  width: 1920px; height: 5380px;
+  background: var(--bg);
+  overflow: hidden;
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+}
+.page > * { position: absolute; }
+
+/* ---------- hero ---------- */
+.hero { left: 0; top: 0; width: 1920px; height: 1035px; }
+.hero > * { position: absolute; }
+.hero-photo { left: 0; top: 0; width: 1920px; height: 1338px; overflow: hidden; }
+.hero-photo img { width: 1920px; height: 1338px; transform-origin: 50% 45%; animation: heroIn 1.6s var(--ease) both; }
+@keyframes heroIn { from { transform: scale(1.06); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.logo { left: 63px; top: 75.34px; width: 138.13px; height: 36px; }
+.logo img { width: 138.13px; height: 36px; }
+
+.summary {
+  left: 468px; top: 70px;
+  font-size: 18px; font-weight: 500; line-height: 1.5; letter-spacing: -0.72px;
+  white-space: nowrap; color: var(--ink);
+}
+
+.intro {
+  left: 60px; top: 244px; width: 338px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 28px;
+  color: var(--ink); word-break: keep-all;
+}
+.intro-title { font-size: 36px; font-weight: 700; line-height: 1.3; text-transform: uppercase; white-space: nowrap; }
+.role { font-size: 18px; font-weight: 500; line-height: 1.5; letter-spacing: -0.72px; }
+
+/* ---------- text blocks ---------- */
+.txt-block { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; width: 100%; word-break: keep-all; }
+.tb-title { font-size: 22px; font-weight: 700; line-height: 28px; }
+.tb-desc { font-size: 18px; font-weight: 400; line-height: 1.5; letter-spacing: -0.72px; }
+.tb-desc--medium { font-weight: 500; }
+
+.txt-pc { left: 1029px; top: 2194px; width: 338px; color: var(--ink-2); }
+.txt-mo { left: 167px; top: 2507px; width: 420px; color: var(--ink); }
+.txt-mo .tb-desc .ln { white-space: nowrap; }
+
+/* ---------- mint band ---------- */
+.band { left: 0; top: 1035px; width: 1920px; height: 1042px; background: var(--mint); }
+
+/* ---------- mockup shots ----------
+   Each PNG is the Figma export of the frame incl. its drop shadow (2x).
+   left/top = frame position − shadow/stroke padding inside the export. */
+.shot img { width: 100%; height: auto; }
+.shot-web-list    { left: 28.25px;  top: 1131.75px; width: 1341px; }
+.shot-mo-set-01   { left: 1012px;   top: 1153px;    width: 897px; }
+.shot-web-careers { left: 909.25px; top: 2434.75px; width: 1011px; }
+.shot-mo-set-02   { left: 848px;    top: 3853px;    width: 938.5px; }
+.shot-mo-list     { left: 149px;    top: 2674px;    width: 306.5px; }
+.shot-mo-intro    { left: 494px;    top: 2679px;    width: 306.5px; }
+
+/* ---------- reveal on scroll ---------- */
+.js .reveal {
+  opacity: 0;
+  translate: 0 60px;
+  transition: opacity .9s var(--ease) var(--d, 0s), translate 1.1s var(--ease) var(--d, 0s);
+}
+.js .reveal.is-in { opacity: 1; translate: 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo img { animation: none; }
+  .js .reveal { opacity: 1; translate: none; transition: none; }
+}
