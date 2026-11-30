@@ -25,8 +25,14 @@
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting) {
-        e.target.classList.add('is-in');
-        io.unobserve(e.target);
+        var el = e.target;
+        el.classList.add('is-in');
+        io.unobserve(el);
+        el.addEventListener('transitionend', function done(ev) {
+          if (ev.target !== el || ev.propertyName !== 'translate') return;
+          el.classList.add('is-done');
+          el.removeEventListener('transitionend', done);
+        });
       }
     });
   }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });

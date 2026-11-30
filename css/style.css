@@ -94,7 +94,7 @@ figure { margin: 0; }
 .shot-mo-set-01   { left: 1012px;   top: 1153px;    width: 897px; }
 .shot-web-careers { left: 909.25px; top: 2434.75px; width: 1090.5px; }
 .shot-mo-set-02   { left: 848px;    top: 3853px;    width: 938.5px; }
-.shot-mo-list     { left: 149px;    top: 2674px;    width: 306.5px; }
+.shot-mo-list     { left: 149px;    top: 2679.3px;  width: 306.5px; }
 .shot-mo-intro    { left: 494px;    top: 2679px;    width: 306.5px; }
 
 /* ---------- reveal on scroll ---------- */
@@ -104,6 +104,8 @@ figure { margin: 0; }
   transition: opacity .9s var(--ease) var(--d, 0s), translate 1.1s var(--ease) var(--d, 0s);
 }
 .js .reveal.is-in { opacity: 1; translate: 0 0; }
+/* once revealed, drop the transform/transition so the shot is not left on a GPU layer (keeps text sharp) */
+.js .reveal.is-done { translate: none; transition: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-photo img { animation: none; }

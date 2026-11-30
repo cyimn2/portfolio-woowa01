@@ -28,9 +28,17 @@ python -m http.server 8000
 ├── js/main.js      # 화면 맞춤 스케일(--s) · 스크롤 리빌
 └── assets/
     ├── logo.svg
-    ├── hero-mockup.png              # 메인 노트북 목업
-    ├── web-list.png / web-careers.png   # PC 화면
-    └── mo-*.png                     # 모바일 화면
+    ├── hero-mockup(@2x).png         # 메인 노트북 목업
+    ├── web-list / web-careers(@2x).png  # PC 화면
+    └── mo-*(@2x).png                # 모바일 화면
+```
+
+## 화면 이미지
+
+- 모든 화면은 **1x / 2x 두 벌**이며 `srcset`으로 일반 모니터는 1x, 레티나는 2x를 받습니다. (2x를 축소 표시하면 글자가 깨져 보여서 1x를 따로 고품질로 만들었습니다.)
+- 등장 모션이 끝나면 transform을 해제해 이미지가 GPU 레이어에 남지 않도록 했습니다.
+
+```
 ```
 
 ## 글꼴
